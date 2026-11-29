@@ -1,0 +1,18 @@
+Installateur Huber & Söhne OG
+Hauptstraße 5 · 3100 St. Pölten
+Tel.: +43 2742 123456 · UID ATU98765432
+IBAN AT48 3200 0000 1234 5678   BIC RLNWATWW
+
+Leistungszeitraum 12.03.2026 - 14.03.2026
+Rechnung Nr. 2026-0142
+Rechnungsdatum: 15.03.2026
+
+Pos  Beschreibung               Menge     Preis
+1    Austausch Boiler           1 Stk    720,00
+2    Arbeitszeit               4,50 h    280,00
+
+Steuersatz       Netto         USt      Brutto
+20,00 %       1.000,00       200,00    1.200,00
+
+Zahlbetrag EUR 1.200,00
+Zahlbar innerhalb von 14 Tagen ohne Abzug.

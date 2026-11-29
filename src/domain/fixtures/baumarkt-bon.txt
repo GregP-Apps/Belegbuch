@@ -1,0 +1,20 @@
+Baumarkt Kramer GmbH
+Musterbergstraße 12, 1100 Musterstadt
+UID: ATU12345678
+Tel. 01 234 5678
+
+Beleg-Nr 004711
+Datum 03.04.2026   14:32   Kasse 3
+
+2 x Schrauben 4x40            4,98
+1 x Farbe weiss 5 L          29,90
+--------------------------------
+Summe EUR                    34,88
+Bar                          40,00
+Rückgeld                      5,12
+
+Steuer %     USt      Brutto
+B  20,00 %   5,81     34,88
+
+IBAN AT61 1904 3002 3457 3201
+Vielen Dank für Ihren Einkauf!

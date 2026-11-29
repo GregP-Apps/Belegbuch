@@ -1,0 +1,83 @@
+# Publishes the app on GitHub Pages whenever something is pushed to `main`.
+# Needs once (see docs/betrieb.md, step 3): Settings -> Pages -> Source = "GitHub Actions", and the
+# repository VARIABLES VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (Settings -> Secrets and
+# variables -> Actions -> Variables). Both values are public by design (they end up in the page);
+# the service-role key must never be used here.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Nothing by default; each job asks for what it needs.
+permissions: {}
+
+# One publication at a time; a running one is not cancelled half way.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm test
+
+      # Stop with a readable message instead of publishing the in-memory demo by accident.
+      - name: Check that the Supabase values are set
+        env:
+          SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          missing=""
+          [ -n "${SUPABASE_URL// /}" ] || missing="$missing VITE_SUPABASE_URL"
+          [ -n "${SUPABASE_ANON_KEY// /}" ] || missing="$missing VITE_SUPABASE_ANON_KEY"
+          if [ -n "$missing" ]; then
+            echo "::error title=Supabase-Werte fehlen::Repository-Variablen fehlen:$missing. Ohne sie wuerde die Demo veroeffentlicht. Siehe docs/betrieb.md, Schritt 3."
+            exit 1
+          fi
+
+      - name: Build
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          # The page lives at https://<user>.github.io/<repository>/; BASE_PATH can override it
+          # (a variable with "/" when a domain of your own points at the site).
+          VITE_BASE_PATH: ${{ vars.BASE_PATH || format('/{0}/', github.event.repository.name) }}
+          # Makes the build itself fail (a second safety net) when a value is missing or wrong.
+          REQUIRE_SUPABASE_ENV: 'true'
+        run: npm run build
+
+      # GitHub Pages answers unknown addresses (a bookmarked /belege/123) with 404.html;
+      # a copy of the start page there makes deep links open the app.
+      - name: Deep-link fallback
+        run: cp dist/index.html dist/404.html
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

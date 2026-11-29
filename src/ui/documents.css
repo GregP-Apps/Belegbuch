@@ -1,0 +1,18 @@
+.doc-switch { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 var(--gutter); }
+.doc-switch button { flex: 1 1 10rem; min-width: 0; overflow-wrap: anywhere; text-align: left; }
+.doc-switch button[aria-pressed='true'] {
+  color: #fff; background: var(--color-accent); border-color: var(--color-accent);
+}
+@media (prefers-color-scheme: dark) {
+  .doc-switch button[aria-pressed='true'] { color: #0b1210; }
+}
+.doc-title, .doc-note { overflow-wrap: anywhere; min-width: 0; }
+.doc-note { margin: 4px 0 0; }
+.doc-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.docs input[type='date'], .docs input[type='file'] {
+  font: inherit; width: 100%; min-width: 0; max-width: 100%; color: var(--color-text);
+}
+.docs input[type='date'] {
+  min-height: 44px; padding: 8px 10px; background: var(--color-bg);
+  border: 1px solid var(--color-border); border-radius: 6px;
+}

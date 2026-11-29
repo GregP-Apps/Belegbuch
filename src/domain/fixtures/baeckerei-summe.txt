@@ -1,0 +1,9 @@
+Bäckerei Mayer
+Musterstraße 7, 1010 Musterstadt
+Tel 01 5123456
+
+03.04.2026 08:15  Kasse 2
+3 x Semmel          0,45
+2 x Vollkornbrot    3,80
+SUMME EUR          12,40
+Bezahlt mit Karte
